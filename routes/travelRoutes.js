@@ -32,7 +32,26 @@ let posts = [
 // GET all posts, with search via query parameters
 
 //   GET /api/posts?tag=japan&author=ravi
- 
+router.get("/api/posts", (req, res) => {
+  const { tag, author } = req.query;
+
+  let result = posts;
+
+  if (tag) {
+    result = result.filter(p =>
+      p.tags.some(t => t.toLowerCase() === tag.toLowerCase())
+    );
+  }
+
+  if (author) {
+    result = result.filter(p =>
+      p.author.toLowerCase() === author.toLowerCase()
+    );
+  }
+
+  res.json(result);
+});    
+
 router.get("/api/posts", (req, res) => res.json(posts));
 
 // GET one post
